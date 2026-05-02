@@ -49,11 +49,14 @@ public class PackageManager {
             pkg.getPackageNumber().trim().isEmpty()) {
             return false;
         }
+        String newPackageNumber = pkg.getPackageNumber().trim();
         for (Package existingPkg : packages) {
-            if (existingPkg.getPackageNumber().equals(pkg.getPackageNumber())) {
+            if (existingPkg.getPackageNumber() != null && 
+                existingPkg.getPackageNumber().trim().equals(newPackageNumber)) {
                 return false;
             }
         }
+        pkg.setPackageNumber(newPackageNumber);
         packages.add(pkg);
         return IOUtil.savePackages(packages);
     }
@@ -62,8 +65,10 @@ public class PackageManager {
         if (packageNumber == null || packageNumber.trim().isEmpty()) {
             return null;
         }
+        String searchNumber = packageNumber.trim();
         for (Package pkg : packages) {
-            if (pkg.getPackageNumber().equals(packageNumber.trim())) {
+            if (pkg.getPackageNumber() != null && 
+                pkg.getPackageNumber().trim().equals(searchNumber)) {
                 return pkg;
             }
         }
@@ -75,10 +80,11 @@ public class PackageManager {
         if (phone == null || phone.trim().isEmpty()) {
             return result;
         }
-        String phoneTrim = phone.trim();
+        String searchPhone = phone.trim();
         for (Package pkg : packages) {
-            if (phoneTrim.equals(pkg.getSenderPhone()) || 
-                phoneTrim.equals(pkg.getReceiverPhone())) {
+            if (pkg.getSenderPhone() != null && pkg.getSenderPhone().trim().equals(searchPhone)) {
+                result.add(pkg);
+            } else if (pkg.getReceiverPhone() != null && pkg.getReceiverPhone().trim().equals(searchPhone)) {
                 result.add(pkg);
             }
         }
