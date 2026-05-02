@@ -129,33 +129,57 @@ public class Menu {
         System.out.print("请输入包裹单号: ");
         String packageNumber = scanner.nextLine().trim();
         
-        if (manager.findPackageByNumber(packageNumber) != null) {
-            System.out.println("错误：该包裹单号已存在！");
-            return;
-        }
-        
         if (packageNumber.isEmpty()) {
             System.out.println("包裹单号不能为空！");
             return;
         }
         
+        if (manager.findPackageByNumber(packageNumber) != null) {
+            System.out.println("错误：该包裹单号已存在！");
+            return;
+        }
+        
         System.out.print("请输入寄件人姓名: ");
         String senderName = scanner.nextLine().trim();
+        if (senderName.isEmpty()) {
+            System.out.println("寄件人姓名不能为空！");
+            return;
+        }
         
         System.out.print("请输入寄件人电话: ");
         String senderPhone = scanner.nextLine().trim();
+        if (senderPhone.isEmpty()) {
+            System.out.println("寄件人电话不能为空！");
+            return;
+        }
         
         System.out.print("请输入收件人姓名: ");
         String receiverName = scanner.nextLine().trim();
+        if (receiverName.isEmpty()) {
+            System.out.println("收件人姓名不能为空！");
+            return;
+        }
         
         System.out.print("请输入收件人电话: ");
         String receiverPhone = scanner.nextLine().trim();
+        if (receiverPhone.isEmpty()) {
+            System.out.println("收件人电话不能为空！");
+            return;
+        }
         
         System.out.print("请输入收件地址: ");
         String receiverAddress = scanner.nextLine().trim();
+        if (receiverAddress.isEmpty()) {
+            System.out.println("收件地址不能为空！");
+            return;
+        }
         
         System.out.print("请输入包裹类型 (如: 普通件/加急件/生鲜件/大件等): ");
         String packageType = scanner.nextLine().trim();
+        if (packageType.isEmpty()) {
+            packageType = "普通件";
+            System.out.println("包裹类型为空，已自动设置为: 普通件");
+        }
         
         System.out.print("请输入包裹重量(kg): ");
         String weightStr = scanner.nextLine().trim();
